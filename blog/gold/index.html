@@ -1,188 +1,872 @@
 <!DOCTYPE html>
-<html lang="en">
+<html class="staticrypt-html">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gold: Why Is It So Expensive Right Now? | Adi Desai</title>
-    <meta name="description" content="Gold has shattered records in 2024-2025, hitting $4,000+ per ounce. What's driving the surge, and what does it mean when adjusted for inflation?">
+    <script>
+    // Auth lifetime: per-tab session that ends when the tab is actually closed.
+    // A heartbeat timestamp is refreshed every few seconds while this tab is open.
+    // On load, if the previous heartbeat is stale (the tab was closed) or missing,
+    // the saved password is cleared so the site re-prompts. Reloads and in-site link
+    // clicks are near-instant, so their heartbeat is fresh and you stay logged in.
+    // (This survives browser "reopen closed tab"/session-restore, which restores
+    // sessionStorage but not the passage of time.)
+    (function () {
+      try {
+        localStorage.removeItem("staticrypt_passphrase");
+        localStorage.removeItem("staticrypt_expiration");
+        var HB = "staticrypt_hb", GRACE = 6000, now = Date.now();
+        var prior = parseInt(sessionStorage.getItem(HB) || "0", 10);
+        if (!prior || (now - prior) > GRACE) {
+          sessionStorage.removeItem("staticrypt_session_password");
+        }
+        var beat = function () { try { sessionStorage.setItem(HB, String(Date.now())); } catch (e) {} };
+        beat();
+        setInterval(beat, 3000);
+        window.addEventListener("pagehide", beat);
+        window.addEventListener("visibilitychange", beat);
+        window.addEventListener("focus", beat);
+      } catch (e) {}
+    })();
+    </script>
+    <meta charset="utf-8" />
+    <title>Adi Desai</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="Adi Desai's portfolio website." />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://adidesai.org/password_template.html" />
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>A</text></svg>">
+
+    <!-- do not cache this page -->
+    <meta http-equiv="cache-control" content="max-age=0" />
+    <meta http-equiv="cache-control" content="no-cache" />
+    <meta http-equiv="expires" content="0" />
+    <meta http-equiv="expires" content="Tue, 01 Jan 1980 1:00:00 GMT" />
+    <meta http-equiv="pragma" content="no-cache" />
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="../post.css">
-    <script defer src="https://cloud.umami.is/script.js" data-website-id="c3ee6e0a-46f1-4be7-877f-d4f308521bd3"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500&family=Source+Sans+3:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            font-size: 18px;
+            scroll-behavior: smooth;
+            -webkit-text-size-adjust: 100%;
+            -moz-text-size-adjust: 100%;
+            text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Source Sans 3', -apple-system, sans-serif;
+            background: #1a1a1a;
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .login-container {
+            text-align: center;
+            max-width: 400px;
+            width: 100%;
+        }
+
+        .login-name {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-size: 3rem;
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .login-subtitle {
+            font-size: 0.875rem;
+            color: #888;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .login-input {
+            padding: 1rem 1.25rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 1rem;
+            background: #2a2a2a;
+            border: 1px solid #333;
+            border-radius: 4px;
+            color: #fff;
+            text-align: center;
+            letter-spacing: 0.1em;
+            transition: border-color 0.2s;
+        }
+
+        .login-input:focus {
+            outline: none;
+            border-color: #c9a227;
+        }
+
+        .login-input::placeholder {
+            color: #666;
+        }
+
+        .login-button {
+            padding: 1rem 1.25rem;
+            font-family: 'Source Sans 3', sans-serif;
+            font-size: 0.875rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            background: #c9a227;
+            border: none;
+            border-radius: 4px;
+            color: #1a1a1a;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .login-button:hover {
+            background: #b8922a;
+        }
+
+        .login-error {
+            color: #e74c3c;
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .login-error.show {
+            display: block;
+        }
+
+        label.staticrypt-remember {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            color: #888;
+            font-size: 0.875rem;
+        }
+
+        .staticrypt-remember input[type="checkbox"] {
+            transform: scale(1.2);
+            accent-color: #c9a227;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        .staticrypt-spinner-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .staticrypt-spinner {
+            display: inline-block;
+            width: 2rem;
+            height: 2rem;
+            border: 0.25em solid #333;
+            border-right-color: #c9a227;
+            border-radius: 50%;
+            animation: spinner-border 0.75s linear infinite;
+        }
+
+        @keyframes spinner-border {
+            100% { transform: rotate(360deg); }
+        }
+    </style>
 </head>
-<body id="top">
-    <div class="noise"></div>
+<body>
+    <div id="staticrypt_loading" class="staticrypt-spinner-container">
+        <div class="staticrypt-spinner"></div>
+    </div>
 
-    <nav class="nav">
-        <a href="../" class="nav-back">Blog</a>
-        <a href="https://adidesai.org" class="logo">A</a>
-        <div class="nav-right">
-            <a href="../../">Home</a>
-            <a href="../">Blog</a>
-            <a href="mailto:mail@justacallaway.org" class="nav-cta">Contact</a>
-        </div>
-    </nav>
+    <div id="staticrypt_content" class="login-container hidden">
+        <h1 class="login-name">adi desai</h1>
+        <p class="login-subtitle">Portfolio</p>
 
-    <header class="article-header">
-        <div class="article-header-content">
-            <a href="../" class="back-link">← Back to Blog</a>
-            <div class="article-meta">
-                <span class="article-date">December 01, 2025</span>
-                <span class="article-reading">10 min read</span>
-            </div>
-            <h1 class="article-title">Gold: Why Is It So Expensive Right Now?</h1>
-            <p class="article-subtitle">Gold has shattered all-time records in 2024-2025, surpassing $4,000 per ounce. This post covers what's driving the surge and what history suggests about where it might go next.</p>
-            <div class="article-tags">
-                <span class="article-tag">Finance</span>
-            </div>
-        </div>
-    </header>
+        <form id="staticrypt-form" class="login-form" action="#" method="post">
+            <input
+                id="staticrypt-password"
+                type="password"
+                class="login-input"
+                name="password"
+                placeholder="Enter password"
+                autocomplete="off"
+                autofocus
+            >
 
-    <section class="key-stats">
-        <div class="key-stats-content">
-            <div class="key-stat">
-                <div class="key-stat-value">$4,058</div>
-                <div class="key-stat-label">All-time high (Oct 2025)</div>
-            </div>
-            <div class="key-stat">
-                <div class="key-stat-value">27%+</div>
-                <div class="key-stat-label">Gain in early 2025</div>
-            </div>
-            <div class="key-stat">
-                <div class="key-stat-value">$883</div>
-                <div class="key-stat-label">Inflation-adjusted avg since 1913</div>
-            </div>
-            <div class="key-stat">
-                <div class="key-stat-value">13%</div>
-                <div class="key-stat-label">YoY demand increase (Q1 2025)</div>
-            </div>
-        </div>
-    </section>
+            <input id="staticrypt-remember" type="checkbox" name="remember" checked class="hidden" />
 
-    <main class="article-content">
-        <article class="article-body">
-            <h2>The Current Surge</h2>
-            <p>Gold has been on a long run. In October 2025, it reached an all-time high of <strong>$4,058.98 per troy ounce</strong>, and earlier in April 2025 it had already set an intraday record of $3,500.05. Throughout 2024, gold broke price records in March, April, May, July, August, and September. The first four months of 2025 alone saw gains exceeding 27%.<a href="#ref1" class="cite">[1]</a></p>
+            <input type="submit" class="login-button" value="Enter" />
 
-            <p>This isn't a flash spike. It's a sustained rally driven by a confluence of global factors that have collectively pushed investors toward the one asset humans have trusted for thousands of years.</p>
+            <p class="login-error" id="errorMsg">Incorrect password</p>
+        </form>
+    </div>
 
-            <h2>Why Gold, and Why Now?</h2>
-            <p>Gold's appeal comes down to a few fundamental properties. It's scarce: all the gold ever mined would fit into a cube roughly 22 meters on each side. It's durable: gold doesn't corrode or tarnish. And it's universally recognized as valuable across cultures and time periods. These properties make it the ultimate "store of value," particularly when confidence in other assets wavers.</p>
+    <script>
+        const staticryptInitiator = ((function(){
+  const exports = {};
+  const cryptoEngine = ((function(){
+  const exports = {};
+  const { subtle } = crypto;
 
-            <p>The current surge is being driven by several reinforcing factors:</p>
+const IV_BITS = 16 * 8;
+const HEX_BITS = 4;
+const ENCRYPTION_ALGO = "AES-CBC";
 
-            <div class="info-box">
-                <div class="info-box-title">Key Drivers of the 2024-2025 Rally</div>
-                <ul>
-                    <li><strong>Central bank accumulation:</strong> Emerging markets like China, India, Russia, and Turkey have been aggressively building gold reserves to diversify away from the US dollar</li>
-                    <li><strong>Geopolitical instability:</strong> Trade disputes, the Russia-Ukraine conflict, Middle East tensions, and US political uncertainty have boosted safe-haven demand</li>
-                    <li><strong>Federal Reserve policy:</strong> Interest rate cuts reduce the opportunity cost of holding gold (which pays no yield)</li>
-                    <li><strong>Inflation concerns:</strong> Despite official inflation cooling, investors remain wary of long-term purchasing power erosion</li>
-                    <li><strong>De-dollarization:</strong> Some countries are actively seeking alternatives to dollar-denominated reserves</li>
-                </ul>
-            </div>
+/**
+ * Translates between utf8 encoded hexadecimal strings
+ * and Uint8Array bytes.
+ */
+const HexEncoder = {
+    /**
+     * hex string -> bytes
+     * @param {string} hexString
+     * @returns {Uint8Array}
+     */
+    parse: function (hexString) {
+        if (hexString.length % 2 !== 0) throw "Invalid hexString";
+        const arrayBuffer = new Uint8Array(hexString.length / 2);
 
-            <h2>Central Banks: The Biggest Buyers</h2>
-            <p>The most significant structural change in the gold market is who's doing the buying. Central banks, particularly those in emerging economies, have become major net purchasers of gold for the first time in decades.</p>
+        for (let i = 0; i < hexString.length; i += 2) {
+            const byteValue = parseInt(hexString.substring(i, i + 2), 16);
+            if (isNaN(byteValue)) {
+                throw "Invalid hexString";
+            }
+            arrayBuffer[i / 2] = byteValue;
+        }
+        return arrayBuffer;
+    },
 
-            <p>China has been especially aggressive. The People's Bank of China has been adding gold to its reserves consistently, signaling a long-term strategic shift away from US Treasury holdings. Russia accelerated its gold purchases after Western sanctions following the 2022 Ukraine invasion demonstrated how dollar-denominated assets could be frozen. India and Turkey have followed similar strategies.</p>
+    /**
+     * bytes -> hex string
+     * @param {Uint8Array} bytes
+     * @returns {string}
+     */
+    stringify: function (bytes) {
+        const hexBytes = [];
 
-            <p>The World Gold Council reports a <strong>13% year-over-year increase</strong> in demand for gold bars in Q1 2025, reaching 257 metric tons. When central banks buy, they're not trading; they're accumulating for the long term, which removes supply from the market.<a href="#ref2" class="cite">[2]</a></p>
+        for (let i = 0; i < bytes.length; ++i) {
+            let byteString = bytes[i].toString(16);
+            if (byteString.length < 2) {
+                byteString = "0" + byteString;
+            }
+            hexBytes.push(byteString);
+        }
+        return hexBytes.join("");
+    },
+};
 
-            <h2>Adjusting for Inflation: The Real Story</h2>
-            <p>Gold hit its previous nominal peak in 1980 at $850 per ounce. That sounds quaint compared to $4,000, but in <strong>inflation-adjusted terms</strong>, $850 in 1980 equals roughly $3,493 in 2025 dollars. For decades, the 1980 peak represented the "real" high water mark that gold never quite reached again.<a href="#ref3" class="cite">[3]</a></p>
+/**
+ * Translates between utf8 strings and Uint8Array bytes.
+ */
+const UTF8Encoder = {
+    parse: function (str) {
+        return new TextEncoder().encode(str);
+    },
 
-            <p>That changed in 2025. At over $4,000 per ounce, gold has finally surpassed its 1980 inflation-adjusted peak. This is a new all-time high in real terms, not just nominal terms. The inflation-adjusted gold price reached approximately <strong>$4,389 in late 2025</strong>.</p>
+    stringify: function (bytes) {
+        return new TextDecoder().decode(bytes);
+    },
+};
 
-            <div class="info-box">
-                <div class="info-box-title">Historical Inflation-Adjusted Gold Prices</div>
-                <ul>
-                    <li><strong>Average since 1913:</strong> $883 (in 2025 dollars)</li>
-                    <li><strong>Average since 1933:</strong> $974 (in 2025 dollars)</li>
-                    <li><strong>Average since 1980:</strong> $1,397 (in 2025 dollars)</li>
-                    <li><strong>1980 peak (adjusted):</strong> ~$3,493 (in 2025 dollars)</li>
-                    <li><strong>2025 peak:</strong> $4,389 (in 2025 dollars)</li>
-                </ul>
-            </div>
+/**
+ * Salt and encrypt a msg with a password.
+ */
+async function encrypt(msg, hashedPassword) {
+    // Must be 16 bytes, unpredictable, and preferably cryptographically random. However, it need not be secret.
+    // https://developer.mozilla.org/en-US/docs/Web/API/SubtleCrypto/encrypt#parameters
+    const iv = crypto.getRandomValues(new Uint8Array(IV_BITS / 8));
 
-            <p>This context matters. At current prices, gold is trading at roughly <strong>4-5 times its long-term inflation-adjusted average</strong>. Whether that represents a new normal or an unsustainable peak depends on how you interpret the structural changes in the global economy.</p>
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["encrypt"]);
 
-            <h2>A Brief History of Gold Prices</h2>
-            <p>Understanding today's prices requires understanding how we got here.</p>
+    const encrypted = await subtle.encrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        UTF8Encoder.parse(msg)
+    );
 
-            <p><strong>Pre-1933:</strong> Gold was money. The US dollar was defined as a fixed weight of gold ($20.67 per ounce), and citizens could exchange paper currency for gold coins. Prices didn't really fluctuate because the government fixed them.</p>
+    // iv will be 32 hex characters, we prepend it to the ciphertext for use in decryption
+    return HexEncoder.stringify(iv) + HexEncoder.stringify(new Uint8Array(encrypted));
+}
+exports.encrypt = encrypt;
 
-            <p><strong>1933-1971:</strong> President Roosevelt banned private gold ownership in 1933 and revalued gold to $35 per ounce, effectively devaluing the dollar by 40%. This price was maintained through the Bretton Woods system until 1971, when Nixon "closed the gold window" and ended dollar-to-gold convertibility.</p>
+/**
+ * Decrypt a salted msg using a password.
+ *
+ * @param {string} encryptedMsg
+ * @param {string} hashedPassword
+ * @returns {Promise<string>}
+ */
+async function decrypt(encryptedMsg, hashedPassword) {
+    const ivLength = IV_BITS / HEX_BITS;
+    const iv = HexEncoder.parse(encryptedMsg.substring(0, ivLength));
+    const encrypted = encryptedMsg.substring(ivLength);
 
-            <p><strong>1971-1980:</strong> Once gold could trade freely, it soared. Inflation raged through the 1970s (oil shocks, Vietnam War spending, loose monetary policy), and gold became the go-to inflation hedge. It peaked at $850 in January 1980 before crashing.</p>
+    const key = await subtle.importKey("raw", HexEncoder.parse(hashedPassword), ENCRYPTION_ALGO, false, ["decrypt"]);
 
-            <p><strong>1980-2000:</strong> A brutal bear market. Central banks sold gold, inflation was tamed by Paul Volcker's aggressive rate hikes, and equities entered a massive bull market. Gold bottomed around $250 in 1999. Warren Buffett famously dismissed it: "Gold gets dug out of the ground in Africa, gets shipped to Fort Knox, then we dig another hole, and bury it again."</p>
+    const outBuffer = await subtle.decrypt(
+        {
+            name: ENCRYPTION_ALGO,
+            iv: iv,
+        },
+        key,
+        HexEncoder.parse(encrypted)
+    );
 
-            <p><strong>2000-2011:</strong> The tide turned. The dot-com crash, 9/11, the Iraq War, and the 2008 financial crisis all boosted safe-haven demand. Gold rose from $280 to nearly $1,900 by 2011.</p>
+    return UTF8Encoder.stringify(new Uint8Array(outBuffer));
+}
+exports.decrypt = decrypt;
 
-            <p><strong>2011-2020:</strong> Another consolidation. With the financial crisis contained and stocks rallying, gold drifted sideways, falling as low as $1,050 in 2015.</p>
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+async function hashPassword(password, salt) {
+    // we hash the password in multiple steps, each adding more iterations. This is because we used to allow less
+    // iterations, so for backward compatibility reasons, we need to support going from that to more iterations.
+    let hashedPassword = await hashLegacyRound(password, salt);
 
-            <p><strong>2020-Present:</strong> COVID-19 changed everything. Unprecedented money printing, zero interest rates, and supply chain disruptions reignited inflation fears. Gold broke $2,000, then paused, and then accelerated dramatically in 2024-2025 as the factors described above aligned.</p>
+    hashedPassword = await hashSecondRound(hashedPassword, salt);
 
-            <h2>Gold vs. Other Assets</h2>
-            <p>Gold is often criticized for generating no income. It just sits there. Stocks pay dividends, bonds pay interest, real estate generates rent. Gold's only return comes from price appreciation, and over the very long term, it barely keeps pace with inflation. That's essentially what it's designed to do.</p>
+    return hashThirdRound(hashedPassword, salt);
+}
+exports.hashPassword = hashPassword;
 
-            <p>But that criticism misses the point. Gold isn't supposed to generate returns; it's supposed to preserve purchasing power during chaos. During the 2008 financial crisis, gold rose while nearly everything else collapsed. During the 1970s inflation, gold massively outperformed stocks and bonds. It's insurance, not an investment.</p>
+/**
+ * This hashes the password with 1k iterations. This is a low number, we need this function to support backwards
+ * compatibility.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @returns {Promise<string>}
+ */
+function hashLegacyRound(password, salt) {
+    return pbkdf2(password, salt, 1000, "SHA-1");
+}
+exports.hashLegacyRound = hashLegacyRound;
 
-            <p>The recent rally reflects a world where investors feel they need more insurance:</p>
-            <ul>
-                <li>US government debt has ballooned past $34 trillion</li>
-                <li>Geopolitical tensions are rising, not falling</li>
-                <li>Confidence in central banks' ability to manage inflation has eroded</li>
-                <li>The international order is fragmenting, with countries seeking alternatives to dollar dependence</li>
-            </ul>
+/**
+ * Add a second round of iterations. This is because we used to use 1k, so for backwards compatibility with
+ * remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashSecondRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 14000, "SHA-256");
+}
+exports.hashSecondRound = hashSecondRound;
 
-            <h2>What Could Bring Gold Down?</h2>
-            <p>Gold isn't a one-way bet. Several factors could halt or reverse the rally:</p>
+/**
+ * Add a third round of iterations to bring total number to 600k. This is because we used to use 1k, then 15k, so for
+ * backwards compatibility with remember-me/autodecrypt links, we need to support going from that to more iterations.
+ *
+ * @param hashedPassword
+ * @param salt
+ * @returns {Promise<string>}
+ */
+function hashThirdRound(hashedPassword, salt) {
+    return pbkdf2(hashedPassword, salt, 585000, "SHA-256");
+}
+exports.hashThirdRound = hashThirdRound;
 
-            <ul>
-                <li><strong>Higher real interest rates:</strong> If the Fed raises rates aggressively (or cuts less than expected) and inflation falls, gold's opportunity cost increases</li>
-                <li><strong>Geopolitical de-escalation:</strong> Peace in Ukraine, calmer US-China relations, or Middle East stability would reduce safe-haven demand</li>
-                <li><strong>Dollar strengthening:</strong> Gold is priced in dollars; a stronger dollar makes it more expensive for foreign buyers</li>
-                <li><strong>Central bank selling:</strong> If emerging market central banks reverse course and sell reserves</li>
-                <li><strong>Cryptocurrency adoption:</strong> Some argue Bitcoin is "digital gold" and could absorb demand (though this remains contentious)</li>
-            </ul>
+/**
+ * Salt and hash the password so it can be stored in localStorage without opening a password reuse vulnerability.
+ *
+ * @param {string} password
+ * @param {string} salt
+ * @param {int} iterations
+ * @param {string} hashAlgorithm
+ * @returns {Promise<string>}
+ */
+async function pbkdf2(password, salt, iterations, hashAlgorithm) {
+    const key = await subtle.importKey("raw", UTF8Encoder.parse(password), "PBKDF2", false, ["deriveBits"]);
 
-            <h2>Is Gold Overvalued?</h2>
-            <p>There's no earnings multiple or book value for gold. Valuation is purely a question of what people are willing to pay, which makes it notoriously difficult to analyze.</p>
+    const keyBytes = await subtle.deriveBits(
+        {
+            name: "PBKDF2",
+            hash: hashAlgorithm,
+            iterations,
+            salt: UTF8Encoder.parse(salt),
+        },
+        key,
+        256
+    );
 
-            <p>Bulls argue that the structural shift (central bank buying, de-dollarization, fiscal unsustainability) represents a new regime. They point to gold's long-term average of around $900-1,000 in today's dollars as artificially depressed by decades of fixed prices and central bank suppression.</p>
+    return HexEncoder.stringify(new Uint8Array(keyBytes));
+}
 
-            <p>Bears argue that at 4-5 times the historical average, gold is in a speculative bubble. They note that every time gold has spiked to extreme levels (1980, 2011), it subsequently crashed and took years or decades to recover.</p>
+function generateRandomSalt() {
+    const bytes = crypto.getRandomValues(new Uint8Array(128 / 8));
 
-            <p>The honest answer is that nobody knows. Gold's price is ultimately a referendum on confidence in governments, currencies, and the global order. If that confidence continues eroding, gold could go higher. If stability returns, it could fall substantially.</p>
+    return HexEncoder.stringify(new Uint8Array(bytes));
+}
+exports.generateRandomSalt = generateRandomSalt;
 
-            <blockquote>
-                <p>"Gold is a way of going long on fear." - Warren Buffett</p>
-            </blockquote>
+async function signMessage(hashedPassword, message) {
+    const key = await subtle.importKey(
+        "raw",
+        HexEncoder.parse(hashedPassword),
+        {
+            name: "HMAC",
+            hash: "SHA-256",
+        },
+        false,
+        ["sign"]
+    );
+    const signature = await subtle.sign("HMAC", key, UTF8Encoder.parse(message));
 
-            <p>Right now, there's plenty of fear to go around.</p>
+    return HexEncoder.stringify(new Uint8Array(signature));
+}
+exports.signMessage = signMessage;
 
-            <div class="sources">
-                <h2>Sources</h2>
-                <ol>
-                    <li id="ref1">Macrotrends. (2025). Gold Prices: 100 Year Historical Chart. <a href="https://www.macrotrends.net/1333/historical-gold-prices-100-year-chart" target="_blank">macrotrends.net</a></li>
-                    <li id="ref2">World Gold Council. (2025). Gold Demand Trends Q1 2025. <a href="https://www.gold.org" target="_blank">gold.org</a></li>
-                    <li id="ref3">InflationData.com. (2025). Inflation Adjusted Annual Average Gold Prices. <a href="https://inflationdata.com/articles/charts/inflation-adjusted-annual-average-gold-prices/" target="_blank">inflationdata.com</a></li>
-                    <li id="ref4">Federal Reserve Bank. (2025). Federal Reserve Economic Data (FRED).</li>
-                    <li id="ref5">GoldPrice.org. (2025). Inflation Adjusted Gold Price. <a href="https://goldprice.org/inflation-adjusted-gold-price.html" target="_blank">goldprice.org</a></li>
-                </ol>
-            </div>
-        </article>
-    </main>
+function getRandomAlphanum() {
+    const possibleCharacters = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
 
-    <a href="#top" class="back-to-top" title="Back to top">↑</a>
+    let byteArray;
+    let parsedInt;
 
-    <footer class="footer">
-        <span>Adi Desai 2025</span>
-        <span>All opinions are my own</span>
-    </footer>
+    // Keep generating new random bytes until we get a value that falls
+    // within a range that can be evenly divided by possibleCharacters.length
+    do {
+        byteArray = crypto.getRandomValues(new Uint8Array(1));
+        // extract the lowest byte to get an int from 0 to 255 (probably unnecessary, since we're only generating 1 byte)
+        parsedInt = byteArray[0] & 0xff;
+    } while (parsedInt >= 256 - (256 % possibleCharacters.length));
+
+    // Take the modulo of the parsed integer to get a random number between 0 and totalLength - 1
+    const randomIndex = parsedInt % possibleCharacters.length;
+
+    return possibleCharacters[randomIndex];
+}
+
+/**
+ * Generate a random string of a given length.
+ *
+ * @param {int} length
+ * @returns {string}
+ */
+function generateRandomString(length) {
+    let randomString = "";
+
+    for (let i = 0; i < length; i++) {
+        randomString += getRandomAlphanum();
+    }
+
+    return randomString;
+}
+exports.generateRandomString = generateRandomString;
+
+  return exports;
+})());
+const codec = ((function(){
+  const exports = {};
+  /**
+ * Initialize the codec with the provided cryptoEngine - this return functions to encode and decode messages.
+ *
+ * @param cryptoEngine - the engine to use for encryption / decryption
+ */
+function init(cryptoEngine) {
+    const exports = {};
+
+    /**
+     * Top-level function for encoding a message.
+     * Includes password hashing, encryption, and signing.
+     *
+     * @param {string} msg
+     * @param {string} password
+     * @param {string} salt
+     *
+     * @returns {string} The encoded text
+     */
+    async function encode(msg, password, salt) {
+        const hashedPassword = await cryptoEngine.hashPassword(password, salt);
+
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encode = encode;
+
+    /**
+     * Encode using a password that has already been hashed. This is useful to encode multiple messages in a row, that way
+     * we don't need to hash the password multiple times.
+     *
+     * @param {string} msg
+     * @param {string} hashedPassword
+     *
+     * @returns {string} The encoded text
+     */
+    async function encodeWithHashedPassword(msg, hashedPassword) {
+        const encrypted = await cryptoEngine.encrypt(msg, hashedPassword);
+
+        // we use the hashed password in the HMAC because this is effectively what will be used a password (so we can store
+        // it in localStorage safely, we don't use the clear text password)
+        const hmac = await cryptoEngine.signMessage(hashedPassword, encrypted);
+
+        return hmac + encrypted;
+    }
+    exports.encodeWithHashedPassword = encodeWithHashedPassword;
+
+    /**
+     * Top-level function for decoding a message.
+     * Includes signature check and decryption.
+     *
+     * @param {string} signedMsg
+     * @param {string} hashedPassword
+     * @param {string} salt
+     * @param {int} backwardCompatibleAttempt
+     * @param {string} originalPassword
+     *
+     * @returns {Object} {success: true, decoded: string} | {success: false, message: string}
+     */
+    async function decode(signedMsg, hashedPassword, salt, backwardCompatibleAttempt = 0, originalPassword = "") {
+        const encryptedHMAC = signedMsg.substring(0, 64);
+        const encryptedMsg = signedMsg.substring(64);
+        const decryptedHMAC = await cryptoEngine.signMessage(hashedPassword, encryptedMsg);
+
+        if (decryptedHMAC !== encryptedHMAC) {
+            // we have been raising the number of iterations in the hashing algorithm multiple times, so to support the old
+            // remember-me/autodecrypt links we need to try bringing the old hashes up to speed.
+            originalPassword = originalPassword || hashedPassword;
+            if (backwardCompatibleAttempt === 0) {
+                const updatedHashedPassword = await cryptoEngine.hashThirdRound(originalPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+            if (backwardCompatibleAttempt === 1) {
+                let updatedHashedPassword = await cryptoEngine.hashSecondRound(originalPassword, salt);
+                updatedHashedPassword = await cryptoEngine.hashThirdRound(updatedHashedPassword, salt);
+
+                return decode(signedMsg, updatedHashedPassword, salt, backwardCompatibleAttempt + 1, originalPassword);
+            }
+
+            return { success: false, message: "Signature mismatch" };
+        }
+
+        return {
+            success: true,
+            decoded: await cryptoEngine.decrypt(encryptedMsg, hashedPassword),
+        };
+    }
+    exports.decode = decode;
+
+    return exports;
+}
+exports.init = init;
+
+  return exports;
+})());
+const decode = codec.init(cryptoEngine).decode;
+
+/**
+ * Initialize the staticrypt module, that exposes functions callbable by the password_template.
+ *
+ * @param {{
+ *  staticryptEncryptedMsgUniqueVariableName: string,
+ *  isRememberEnabled: boolean,
+ *  rememberDurationInDays: number,
+ *  staticryptSaltUniqueVariableName: string,
+ * }} staticryptConfig - object of data that is stored on the password_template at encryption time.
+ *
+ * @param {{
+ *  rememberExpirationKey: string,
+ *  rememberPassphraseKey: string,
+ *  replaceHtmlCallback: function,
+ *  clearLocalStorageCallback: function,
+ * }} templateConfig - object of data that can be configured by a custom password_template.
+ */
+function init(staticryptConfig, templateConfig) {
+    const exports = {};
+
+    /**
+     * Decrypt our encrypted page, replace the whole HTML.
+     *
+     * @param {string} hashedPassword
+     * @returns {Promise<boolean>}
+     */
+    async function decryptAndReplaceHtml(hashedPassword) {
+        const { staticryptEncryptedMsgUniqueVariableName, staticryptSaltUniqueVariableName } = staticryptConfig;
+        const { replaceHtmlCallback } = templateConfig;
+
+        const result = await decode(
+            staticryptEncryptedMsgUniqueVariableName,
+            hashedPassword,
+            staticryptSaltUniqueVariableName
+        );
+        if (!result.success) {
+            return false;
+        }
+        const plainHTML = result.decoded;
+
+        // if the user configured a callback call it, otherwise just replace the whole HTML
+        if (typeof replaceHtmlCallback === "function") {
+            replaceHtmlCallback(plainHTML);
+        } else {
+            document.write(plainHTML);
+            document.close();
+        }
+
+        return true;
+    }
+
+    /**
+     * Attempt to decrypt the page and replace the whole HTML.
+     *
+     * @param {string} password
+     * @param {boolean} isRememberChecked
+     *
+     * @returns {Promise<{isSuccessful: boolean, hashedPassword?: string}>} - we return an object, so that if we want to
+     *   expose more information in the future we can do it without breaking the password_template
+     */
+    async function handleDecryptionOfPage(password, isRememberChecked) {
+        const { staticryptSaltUniqueVariableName } = staticryptConfig;
+
+        // decrypt and replace the whole page
+        const hashedPassword = await cryptoEngine.hashPassword(password, staticryptSaltUniqueVariableName);
+        return handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked);
+    }
+    exports.handleDecryptionOfPage = handleDecryptionOfPage;
+
+    async function handleDecryptionOfPageFromHash(hashedPassword, isRememberChecked) {
+        const { isRememberEnabled, rememberDurationInDays } = staticryptConfig;
+        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
+
+        if (!isDecryptionSuccessful) {
+            return {
+                isSuccessful: false,
+                hashedPassword,
+            };
+        }
+
+        // remember the hashedPassword and set its expiration if necessary
+        if (isRememberEnabled && isRememberChecked) {
+            window.localStorage.setItem(rememberPassphraseKey, hashedPassword);
+
+            // set the expiration if the duration isn't 0 (meaning no expiration)
+            if (rememberDurationInDays > 0) {
+                window.localStorage.setItem(
+                    rememberExpirationKey,
+                    (new Date().getTime() + rememberDurationInDays * 24 * 60 * 60 * 1000).toString()
+                );
+            }
+        }
+
+        return {
+            isSuccessful: true,
+            hashedPassword,
+        };
+    }
+    exports.handleDecryptionOfPageFromHash = handleDecryptionOfPageFromHash;
+
+    /**
+     * Clear localstorage from staticrypt related values
+     */
+    function clearLocalStorage() {
+        const { clearLocalStorageCallback, rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        if (typeof clearLocalStorageCallback === "function") {
+            clearLocalStorageCallback();
+        } else {
+            localStorage.removeItem(rememberPassphraseKey);
+            localStorage.removeItem(rememberExpirationKey);
+        }
+    }
+
+    async function handleDecryptOnLoad() {
+        let isSuccessful = await decryptOnLoadFromUrl();
+
+        if (!isSuccessful) {
+            isSuccessful = await decryptOnLoadFromRememberMe();
+        }
+
+        return { isSuccessful };
+    }
+    exports.handleDecryptOnLoad = handleDecryptOnLoad;
+
+    /**
+     * Clear storage if we are logging out
+     *
+     * @returns {boolean} - whether we logged out
+     */
+    function logoutIfNeeded() {
+        const logoutKey = "staticrypt_logout";
+
+        // handle logout through query param
+        const queryParams = new URLSearchParams(window.location.search);
+        if (queryParams.has(logoutKey)) {
+            clearLocalStorage();
+            return true;
+        }
+
+        // handle logout through URL fragment
+        const hash = window.location.hash.substring(1);
+        if (hash.includes(logoutKey)) {
+            clearLocalStorage();
+            return true;
+        }
+
+        return false;
+    }
+
+    /**
+     * To be called on load: check if we want to try to decrypt and replace the HTML with the decrypted content, and
+     * try to do it if needed.
+     *
+     * @returns {Promise<boolean>} true if we derypted and replaced the whole page, false otherwise
+     */
+    async function decryptOnLoadFromRememberMe() {
+        const { rememberDurationInDays } = staticryptConfig;
+        const { rememberExpirationKey, rememberPassphraseKey } = templateConfig;
+
+        // if we are login out, terminate
+        if (logoutIfNeeded()) {
+            return false;
+        }
+
+        // if there is expiration configured, check if we're not beyond the expiration
+        if (rememberDurationInDays && rememberDurationInDays > 0) {
+            const expiration = localStorage.getItem(rememberExpirationKey),
+                isExpired = expiration && new Date().getTime() > parseInt(expiration);
+
+            if (isExpired) {
+                clearLocalStorage();
+                return false;
+            }
+        }
+
+        const hashedPassword = localStorage.getItem(rememberPassphraseKey);
+
+        if (hashedPassword) {
+            // try to decrypt
+            const isDecryptionSuccessful = await decryptAndReplaceHtml(hashedPassword);
+
+            // if the decryption is unsuccessful the password might be wrong - silently clear the saved data and let
+            // the user fill the password form again
+            if (!isDecryptionSuccessful) {
+                clearLocalStorage();
+                return false;
+            }
+
+            return true;
+        }
+
+        return false;
+    }
+
+    async function decryptOnLoadFromUrl() {
+        const passwordKey = "staticrypt_pwd";
+        const rememberMeKey = "remember_me";
+
+        // try to get the password from the query param (for backward compatibility - we now want to avoid this method,
+        // since it sends the hashed password to the server which isn't needed)
+        const queryParams = new URLSearchParams(window.location.search);
+        const hashedPasswordQuery = queryParams.get(passwordKey);
+        const rememberMeQuery = queryParams.get(rememberMeKey);
+
+        const urlFragment = window.location.hash.substring(1);
+        // get the password from the url fragment
+        const hashedPasswordRegexMatch = urlFragment.match(new RegExp(passwordKey + "=([^&]*)"));
+        const hashedPasswordFragment = hashedPasswordRegexMatch ? hashedPasswordRegexMatch[1] : null;
+        const rememberMeFragment = urlFragment.includes(rememberMeKey);
+
+        const hashedPassword = hashedPasswordFragment || hashedPasswordQuery;
+        const rememberMe = rememberMeFragment || rememberMeQuery;
+
+        if (hashedPassword) {
+            return handleDecryptionOfPageFromHash(hashedPassword, rememberMe);
+        }
+
+        return false;
+    }
+
+    return exports;
+}
+exports.init = init;
+
+  return exports;
+})());
+        const templateError = "Incorrect password",
+            isRememberEnabled = true,
+            staticryptConfig = {"staticryptEncryptedMsgUniqueVariableName":"5dc5acefb3d9b460d48607b01b4190a09fbf684d4b8230acc8dceab4de2360ee7ca2e3edfdedacddd3251ca37fdfd034190159323ae27bfc6764e3ef6ecb275664d5858d8d9bb336f5df920dd2198e69dd1c0eaabb407cded5cbbe630e815fd3601e55b00f6636450c3b2af3c8a5e789a7e4fbf1582fc66ff29a0cf80c78e06fa00dd1707fafbe5a836dd9c7564d4de14cb5dc05c8c26fdeb7afd5d2d484b175bb3484c41b8c878eab6047ac96a7d0771c85932f5f2de9def3e076cf2c757d98a941f3e9ca93bd0817975336b9770455cc5c4739b8070b791db48e35c5bb9885564add91a61e73ab389748fe92db8f369bd7ac662b844a548fd0f2748a87ab139c9c606eaf94d70779062b07736d2999cdefd625ef80f8b1e0f57d2921c22c35deb16a3c10135dd099b90558ac08e3277128fe781be9007113b6dbdd00fd195ef98e603421a951e6a3de58d59b99d1ef515fff30ac28b4636ecb4282bd2a37571a79d43fefd1b6ada674cde21fb99661c04fedff93bcfceb2dfb1ede51047a178a116f4cbe8ff4cad93d9cfbdb219928c1054affec44e03db8dcf352f31a0e916c12e58cc342cecffbf11f49f631431cd5bc2b2eda0258554831cde2d52a855b5c6eab7bae0e0d140fdf0d74bd2ff00442279e73279ea874bcd93c3755f82aca85cc0694a64ff9030303e7a0677da45451ccf027640dea2dc0fa16200b1512b551e511967cfd04298d1139eff791f8c240dfae17fcb2a8fe9a94d757433b2b968162a61c6a7eca674720ce662df4f8ab36d32e7d84c2587b4be4b864ca3a4d2fe515825ee969c8c7b39a5706dd767ec5ae3e41bdb34dbf4c136e553fae28f73c9abbbed91eef8342b50d69a1f69303ec6c58f32b2b5681945fcb8f8fe54584f58e03471db39ba1d9e118f4a00674e8293398464d65a9f0b013c615a31b65873d061ffd114daa4f44fe2821ecf468b07c2e4ba316176f6bdcf32169b21701fb4f31f5e139bb7fa300af1e53f0171920d80ed035a59457f74d43e7b8a3c93fb333787645a40d2ec195d58885069a5db5d1e72a3be9076072b1e620463231f12999da3939bcdb0a49c0907016ef4e90c35a924d98e8b18e185e18fadfb36db07bb4961cb51173f508c44ef54695453cb33ae2d2827bdfca2544c81a2f9fb126d40b1d0bce3715a9e3377c0568ccd5061cfe502a95ba337f4806415516c095fcbefb954cb067f123506cd68c63e2d84f8edd0824ba4176d6f818a5f89f1af6601c6030af5577a3a83397de2cf414c8dfc60d73cb79ba3ac8d96cc66a02d765082bb5d3b02cff5bdd2da79846792ded4cca78bf28c149d47f3492972f8d01f0f5ef98ff713c9e6d1f58fe0a91cffd497c720d4ab855770cf8c0373ba19e0cd60a64ae3c6506333086aa4150940fb782c3d4c6d326e9947ce75eaa878674e4c36c51dfef4655a4dda3b9afcb1150b7a577244b421dae3392e0386a6f28c947c5e5a0dea0697122108639cb764f229ccca7d3f10337b89bd96fccba398df0e9e47935ad011e0690d87e9ea4539cec0b26a5c6c2da352dfa72718bf04334853d9f0b679c830b79e4ca301d004171718b3cf7a36f4eb597569a98697a8d1eeb4c6a2b277c93b3bd98574316a93b3287d272f699ca122a48af9f3b79a8b8264a3e771b820dc0f382e74a5a07f109bc16d281a645b59b987f57bf64f99080143cfc49357bda38654c7e8628b511ae760331de11a2fdf9f888007f9be750c9cd7f4bf0a9724874f8cd1647888b0b771908c74c3c5a0d072ddcc5d9f538024cf3cb8ce96d7599b909c2f57a7508ab981e7091e714d66d38b75fa902a45fd84d81f17e4fdadc791aec1cd9a998978bf71b206e750b07aaa7520d93c7f69d0dfb275b2257f41125446558cdc9f8e31ac4eafb53fa53c88bb51232e16a41bb530dd2a6dbf3725aa51ec3bb3c398c076c3faba51ef54ac98bf6d982e51c1ab52f0400e22b85c70cb2c524e23c821f026b768db26ff50f3d9a6f6d2ace1e3563db3ca9e12d0fd9a8f8a3d3706515a11ef496e55dc513f9b597f9e448f289ba68be3a3f41f01667b00d27add778b4a8448b669eec7e17d1d9396dae990d7ba46bef5979777d95a86f43f23898002a4ca0f6110805206894c68b5fc16fbe248375afd56690350a6ab2a7c5446006079c8a76ac5ede53cb45609543a193017f2a081fd18c186f88491b516d334b15f403c9fcdf0079c43e49780bf39d3905ee57da7a68b77bc692d53453c3cd67bdb07a0d6306a974f31182fc2eac0d5c1385a0947474ae17078ab0efb8581a40c9090f725471609955e7c1aadbfc0d596243eb9d298254a5f73d8f9804d25f1c3f657de7f2d6bf4fcd34f51e7d753ff075bbc2575482f7874c942cc73c9487451e86302dfb7d78f5bb6ac58a5f7aad8da557462c612cb4a22b58ed1cafd4b51ee56c1f63f78b917ae87bd3c8e679a16fe7fca772d214951fb509659a0c76febffd85862c9180891ca285ca04e178d720e1dedcfe0949e310915ccebafa0950fe3131c51db307b3488982ce9e94e9740c113e4774a9d4a5dd44ed66727b6bec3d1803e176b269a24f810585d2c9103d96698d06fa762bb76b1d4bb5640dc15ef0f27d7ac5a84d0c9d95f7616b540c3d9b9759542aa01ec43170e5b957ffe18892c1a2c60f84368d75c58c20951b10cad67dad90482eadc2bab24e6f624629d8e5f964a04084e503b4ee5c2892ef4b1dc6605b74fde5ddc0afa1dc4eb142099567b05c5358513c323224d90ac918bc4de6363c7ed1c9963947560818b7c8539f34d1bbe027ee39b03d438c7cd7af0019b0ac216bf74137f716bf6bee6f6786e21f0ad330decb934bb5e0e06d3734170603ac8168006b08b68cc44260c143270b672a16f4cc29775d5b9646c700b7edd1c0e4ef4b8cdbf5d8bf8f59559d636c8cbe2e2dd6dabe064cf9a01a800c5fc18e6c0618fd68a47622f32978895f9cd44258281b0306f438b09c9ec6ccc170a0c143cdcc877735fabb03619edd4f079eaf4c715d1cb0e212041974d10a4ea87ed34dec98dcf489bc328793de0743a1d267abba28dc968f6d1b8243a9a3a520f0ace37addca2715d352ad49245b00a9ae7618367a0d498bde1f8d771fa6083f9c96586caae9463c6390239d5e731218721df35b3f477e1e1d9e1f86fc5bb07025d5b92246597fe504a047a3f7a7551ccdd6b53a5c391d972e0d265ddb7ea7f1f276f4c7c3db4846e5de88714dbad48a23ea0ab817b77914514122a98e4b8ae3b7ec654b12f99872772c91de42542348bfa531d5dce6eb97b1cd0b47b97b41cbe624befe3b8a06621f3f1683551ded53367e8bde77922dea7bf7c565d4dcff757fc0a53cc1a576dff8946925b6ddcd3b91c96a55e995630eae43862ef08d8919f9899adb592f5a0953535d7449c07f744560d4fad20bc2c0aad70b69c1b7a81ef77b38a128e0cb9092ffa7fff946787728142411d7b2300923eee9803e2b963efbd4acf3019fa272708b1ded788300abaec6c395f5c13e67ed4c62f8e2de6d87d78706f599ac74acf064270686b7a4fc387e5c265c6e4eef26586c39df23c6061a1464046646f126377de53fd717fb6d0e853d4f401fbd3d5193b14eb5c289073fc6883f548616b3416df857ee851ebfc31b1843dbe76957c64e6cc034e00691813f33b1ef54a8a5601240a83cd78df9a9f0da468645a2a03156bffe1d69aff608e9431757c585e17ab77bec733d6232d5ffb4db9743dc1fe6594f396a969585f46101c64127c0049907cd0e058bb0ffb5a51f87bf8f7de976b0cf113af2dc43cee57bf94e0838e2c5e6ca57230f68896f9ee08bd85251da18b50175d297c9387772f598e962b043c08f8216db572bce6e21a39853f1203c3472a9fb2175a6246ae07b95f7e983b1ff39aed59bddbfcf22945075b00d991ff15f6cc34ff6846d59e40579cea3ac1035b534aab2d401cfe2c7589232c50397a982702a607c48c1af5e5a8002de4f996a6d509ca3e7ee9ab3a30842bfa86c258b6977ac5c29fcaa06864fe915b5826502a1a54cab0b850e62a47678ab05d1e74cfb5c8cf773a3e9fea4689e65d1ca342b7f47dad05d1d0fed6c1ac6c5fbf8c1d8e3ca6bd2b805fa4f2603176d97c13239d405efc47e454be9c153bc81ce0788101b1d79e5305872046f16206e9e1f8cd3ab5d25e80d4124a552f75b463eeb98ec9d961ceda7af65ed429ddaa492254eb88f3142ffab5b2b04da8be3683dcee75d58ace540b44139afcb2244e0b9173b10476bfeee1049a1a50770ac27fbb33ff77bd2cbeb34288c51696d55f9f9e3f7dedd62cd8be8be503cb18a45d9bbad0ece9de33dfc61cc1e6ed223406baadd21348645cc9190cf90ab461b1f62832e618632a6b59361623c6230e2da6f544c7a0eadb862f8f799f152caeb8dbd743fecd1459e15431aeabb0d5748db89a15acd4e0793aced34bc05e135a2abb1c30f6f35b9a768b2db1bff8d5dd4081108a0217901365273e481c6ab8a9ba1fd16da6b1f2f7acd4ea02e82972cd59fdb7a8732c89063bee626554221dc0f45d68cd9940d19365b8cd2c1238e63fb3560ea35395cf4bd67c7903a609f3eb00fe45ffdb051c6e30718cd4bbb3e8588de1d1500617c8f330e5cc2a8a8f9c5172fee986e434cb7694b5ed13822171e7cc264b286ef5b8a01b63632ae5a0dc169c1e3bf808562d01d743d9bd7a8982cd9b63305f03a9692936030fb40bb26cd11d7036c3aa12f4036e6ce3422934915ed32f9346eb81ea08a8f2f339831828ff991deb9df4759fb0d5c3c11726c135f427a124b28a1661a506466685305fa6730e7964ded44451eee9f323b0ee9b4a3493074ef6a00c40e0445c8c3510277c62e1170b6df1ea4677bcfdc0a5727ea202dff38f81e309ed3544d540b6e2dd11a910f7af10d28a47f4c7ac87b06d8719b754e91a19849727743c703b881288cd41bc93fca435ff1d54412db15bc8aa1cdc53518252cafcf6394d01f753fd31834b13b5d5911e6132c5c7b35b7a66d1fcbea888d39ca75bae199d662d5079b990abb7f5d3e9e299a51bb7716dc55f54e0f8acb2baef91993e9d5c5d835c8013c816af2414534a77361dedc52cb3852372e438d52905c9a51190db9b88dc1afb438a234dc9668340197c980be570645a556f5444683bac4b39e917db7d3055df20e35fcdf71c7400a280fe0f8405f6a3914a67e0aa1db84b17d378061981e195f61e06083cf8b0a4a95acc64e24749deb8d04c925dd5a110a31ce70a32964946bcd87df97ea36ceb62cd562494a88d14e69237e40b216e99c0d63b3d4a442a2e4a818f679280b30cd8686bba5935da518c2dfdea838d6c5176a75947441d2680deca31d4dc5f1d68dfa7caccd1f54e88c06cfdb321bf023ff708c3e12d0c7c86e5c38eaaef2511f54f6ba00993c501902db6212ab5aa8363c37873d563a5db9e3f0800baeb726b1b12dd90f44fe7c59702a29eb15d0f84740bbfeb765d64d6b67d390e78474c4763b27f027173edb8319b356a183ee70fc9e41a502622310c96822d2ed2b838ce55e19f619c2dd5f8f5dc63f4ac0fffd7f7dfad007b680a20dd8cd7fa4919971577c7ae3ef5f3f520836145a65a652c906208dc0627ba7bd60b84a933701d8d01489fa4c2be3fd63e73aa0a57fa67515a4506616fd70f6f6d356bc3de781598feca8917dc571162ba393c049398560bed2be02d2a243de8428d54a54db9b859a974a0d306665d9a7f18882513ecf0a8ab6372904a895b06d9a4880de245130ed54db9ab03c3d23b393dd21ea34194ee396734fd8d679cb15932c40c1480e0fb62b25c6e4ede4a78782a11261d7057617af6655dab1ff18854b0ebeee970a5f4b37cfbfbf4877ab961b25ce1a8051817b91db7755ba8b1e6dcfbdf8c1ef38156353e0af9c0207956bfcc20b8d70a4dc5b03dc18b14ef1646b7c136805940e2ba46da8664cf84608f909e170ecbf7f4cbccf5cc795a5aa2d4919e63cb24db41221973ead88aeedc7f046a949918e54c32e13be2b0c858f4d0bfab92820ecd0482811e733b16f85c2886ebb79384e713eab3be352c5be2b4479f12de50da6a953c8842984a9184e27282890a667d0bf0b9b3b601232ac2fd7d748a7e271616de6efa0c09b0b5c9528e742e1435b7926ceef8eee2c0008d406d4ffd701872a5ac875146b3d30bcb3e451694654e82ce40ea05001a537ec8a4d1c63c1ddb7c54089454f102879c552c1935d21997d7c6e7439d43ba41dbce99a49078ea3927914e91fc39d053fb2a43851edfe9fd2c1bbf0704c0a58973af9f3da6c4372a4d34c4d97f74dbaf037019c7ed9dffafe6abf83de2e9896169432f65e4e13a6dbd7d4e6d44db4c03072813c41fff6317b2c1d96d3c782146bd8ab25cd446759d92f82aea3bd62d8ae5bc652f0651bce9cfd6617d795c770b43ebfc989d54e750dcb9779182ef09762e8ef0e93ff3776c1316fed2c5e1890bfdb354542aefaa4056790ae9cb25f65121bdc98f795e5e700b5e8c7c812c6a674a0af8d29fe60596fb31fe17ea31cf3fd435afc6bf4f12365283c8f0f95ef14e8e2a56b4ac71a9c638993bd45c2b81565d200acd02696b7c03899075d86ae16ce7b7fcefb523e98937618c141ea2baef15018722d1018b8388ae27cfae5f6b6699afb873271c2b2280977ee3a86cd3b3e4a7f5c8914ff795d4019c7ea3dbdad68f8659ab51b017c6f74560ba8c35f9d1f4e9f2eadaf0e07c770a50248d7ddfb19c40e7ee324d3c9b90bf77a6790dbf75053e8a8ea27d9821f007a609b001227efa46317955e44c05c1b66652f8eb85331f966d3105f3f79b8bcfff9067e48326ef1ad1012ba5d2a66403a9f094bd3a32dec6de41292ed32235bec997454d9e957dce879e2fd46340701caaf173745b1cac1a067cfcd8bedc1f898dc9d3d419cfaed68b8794ac95a00d6a8017c9941ce89a33b78062f5a72836f8870a3522c9c826eca301f8e665dd71a94939cdb9934d928409d249a67dca70bd2db2badd014dbc5c680f69d7162edbefa3a5b287a71406a64e052af30a2b9031db035bca1ab6b16d58f75e9b8f494d0069d9d466d7cefc2a6da9045f0db0eb559c40d76ace076d850d2e841d89a6469c276f9971bda279d3681034434e9377ccafa13afbe5079c539cd4bf7a127b544b294688b9c65888bef8a08bff99d339cde0d5de08d1a7088600bae6db376f5b2cf600b47993c7378b9aa16fba64fc145ed4ef43d268680cc33ccdd737e3e02f8e325aaaa55d28ea6bacd6c3d97d309d15ba0f843ef1d6d5a4eb6ced14752889bd5e8e66f2d417c887bb85b09d2c2fe56dc164d6b63feb955622a4e3c153438f6d3747c2e840b7bf6a1f56f0a478962d87488744a23cdba8e04b45cb366fed4da3adf9c0122a0a0921bcbd8369f20fe750ea3a4c01338d7cf82f3bbcd785f24b37516279f6b9652c5b61f68786211e5dd24729729ad9cac750f5ccf8f1d19432d9fcd80a0a0f149a24380790b64d6f11d24fce20a97818e6ba02a8752360b5f7b8d84780550a6200bec5b4b2f689924aa93f2bb3e298e2c63e758d263469e33ade0fa925c854f9064a98267d0a641fbecb422113e080155f76bd37faf43242a175ba86fa3930fc582dedda67b72dd274ce6b8fdf035a4e59903118eeb2eff166cda30fe3bd5bfc881a1b42d70a7db7d835555972ed1b42a078ddeffe2e0c11117fda152ae793f43a14547cbf5078414f28cd0dafb7d6dc4bf8243bfebb5ec30eb856a93d123b3b7576eefca7aaf1b24802fa78badc9f46bfbd2bffc4f4ff164dcdceb9005f01e810cc89480fc98c8d7a0973576d25c5372ec940ad5989b4570311ef4d8433b6eb7b6716267442a6287d5cd34ba2409409b9f8452231c9bfb1c8bde8121660e47f3bbc184720922868df7c97226664f6b1b6dbf57bb7ed8f4321c2445be27475b146dd2c3e11a39255dd55e19970e1da9f89069e563dade8ed58e89ac2997bd5b812101fca03dfa8b1441ae0369d99257d7060ea5163ec3283592f8355a6b4e9b95f99aed63aa70b188830eeb660da4f325a2cdb6ad58d1a3932ce11ace216a843057a7c90ec2cd2debbd1dfd3a218a24fd9517cc865317786816136995f7f96c1711fad7613b4ec940881a21a3192e4fdee08b9f12752e9ac2c493dc2892a9012f8b7e75d7d07365fa9ccab7f8c6e690182e127723276e9b3c4b5980b7771d30fd677120b5682bb16f01b1d4a344379653b63b9670df59f4923750a72cccf1fb78f926d7a30a71b5fc12f814b1db6330c445e27c47a282be9836b8bc61c50e266bf4ef41fe6a78e9f13eabcb987be7dbfcd9418b5f2b39dd05e66eb866f215c23b173b589f5f3c4c286ac75ee37bc88af8fc058c6efa5e1f6ada9fb7e05342020c9d2df9ab03c7abe01d165ca942a73da01fb8ec5badee36cdbddc6d61d1bbb70cb7ea6faa904cd09c64d2eca8a992a0a4cb70782ccd314acbf2470be5790c776ea48cb3f47a8162e1dd5df4bb585c139d77a4b3ecf37a9c0246a1effd24c0f7ba76d21c3c4b1ca7d0aab6a296330327513fde2fab0ab72c8ec19f88f90354d02f92f5147d3e14a91535ab5f56eb19c4d94131af4d1d323d7c7ea20c451567603d94e688c9bc43cd285ac78689878da8611a6a2c28877ef0f0b3e2a96646bb5890875512e12252083bf40681c52cb8dbdf30d9cca72c702e6fceee840109c86f292eaaee1d4b40822c0accae4117302328053bde254b464e21ac13961a84641ccefb776a55736f0313caeb372cee9a83b86e6770058590673ef7e57d35cb3846c880c44692c01887b41917c1e97e67de023f9a6e0a301bafccf91931f1c9a1ffb2ac965cc7fd9e6dfa2836e3cbed9377bf8ebcff9c53f739047878fb4bd7c73c43cd251d6173d7948d201fafd5b546335546d9e6ddc7a25040c77bb498c73cc9d4b0c14931fcfc43f685949537c1b2fa254225c6da2547ef71c20da3520ed5ac801dc7546ce195eecba8bf7cdbf2f3335bae03cc81dff5676f4e39e06b102f73e3e7e62ce55557e753b1d1e01a19de161b772c69f07948ef55928ea1265d047065ea4c797801046fcec5f24856d04622312f56e7bb5dde50ef3464b8fa0e690eeb82eafd98ce7f08441c813b5cfe51d917f7f7b843bc00b5bc9fda04f72a1a8db9776619708550b4229cfe0f75cb76f8c777edd4c7eca49e0b1811d24ecd697b072e1e092aadd740d6202f319364e34a2f673f36c040cc61e871a7a15cc8051c4173d907198696aa42976b8196000f36fc778ca879fe00b064ca9294a60c9a407694aa06b94ed7ed830058dd702c5eed68034f0a2c9242ec93ce53109d4e7519e0a36a3c3689d75349cc952595a31727c6a8ae50fdf457344b7ab9de558c6de5589047789851e62961cdceb65f3072719bbf7cf2fd6542a47de4a7855cc48d6b99693e4aefa32dffdf5a43ff210c3abb0e362ae985148f2888976d23af7a81d7ad7e252e54283491f4fa79dbfa338e500ca9ef7ab4ba642035cfeeaf4e6afc29bf3bd71fdbe88fb178c4c6741ab6f941edc88de3f389a7e4e8a1c29c72d23ad73de32ca18f5e2faaffef6008ddb51f54665fea48464c9f4cf9ff872f53416d800476374a7670d9089239e7b1ada6ef1407d1609ec20f958ccdb44974b768dae76d3c03bcf5d532e79ddb2e7fb9f9a94cacf2714afa9322b9109c7a19e784c9261fadda97242365d41996ab0283edac9ebdd59812f83d994f3eb704650bfd780274fd1e53cb0d3e37cdf0f961c363bbf2e003dab447131eccb134cd6f590c9764a13448dd531621ac573be69d328b5e57ba50cf7ea055eb99c8e7764b4635d3ed6545c1be774761e7f92ef6213915c11abe4b6f39f3b4bf461bd6b70a1ecb95454b3fe44b9727e5dd794dd50668cfaa01f1004e6a011d8358a83950569b1643dd24b0ed8496525d7cbbdd5db1e8c032591d8bc3b33fc3a3bdbba305eebb3ca1aed16fed87dfdd3226a0d7412325b3f821c137ad625f1e1f5427817901f5ebb4dd572fcebb481c0ed9e88091aca381e1a66120f79814a28af20cde96c802bc21211763c3a05cfb9162d930e0fb072a913683a250ec10d9e74f6a4b1cc5546c2262deef82c3d187609d41c2bd28b9b01edb07fcdb51b921718bfa1e0d94cd504d2f516fc85322ad2d49c70375f76e2ecb86b2e2ba0002344b8ef6f921c9805af1a132b74e80dc6d552adfe304f4c94fd469cba72e4209d564a3b8512cc68bd9e118369aae781cc825af838b4d34c7e2faebe1c7cc3703b3cb0eca4115eb8e343dd4b6c8b3040fc5083e610f9f5c38ec5d9c2b4c8bea57a766303ef3dfb40a7387c07986cf4f395e13992414951168fb3bcff79125977428d05eb3f02c803d991f4593f505b3e112b341afeeb5a73e30df84d53677028fa34fecf6cb4c180dcd6eb9b3f85a2798cc5e4290a46fccd8bab8593f86dcfc4acc927717e959437cd3f431bff6d5ea55f44016638b383269699b95eb179b9d26023e4dbd02a31f16c595f475dc7001f422b188b6efbfcbf2f441f7915c5a57272294e23c6a6250e667fcd4869d8d3fedfaa9af2cdb68876985638ef84f7d12ae8e293482767acad686c672562564db9f7280ac9c2886e3d91c0b665855fad1e7f5d9653ca5ed6223833f3ce67bb22e205eeae8f4957bc953f4a89dd2dc23268e443ee0fcebf69426d0b5693748449d25ff5a3581882eb654d32eeded7754f00a77a005dbd5bad0fbcaeff0b258028e0bcb42b604188fb45c43117eb4b7ec2fbf5bd5fbfaab8ef58292d5feb4c0f55c0db6f4b8641050f368426bee6ffaf95e1942d797cbbcfd37a0d55391391fa0c6dd5e88914eea10e2b90a91cd2acdfd94ac9a00bea90c5264d3906d9edd955f1f2e53260fdd1c4c329bff4e9a9291c3cba1006f3a055d0d6acac561d2f3934a3ca1c78c5d09e3f0d29bba7310d21e4e7168b05bd23a443db5e2544197d6f35d4e97ee3a4db5123a77e66c7fb585453ecc246ebe4565e06b46ebc2dcf0a01c6853feb1a8f2538ad4550b6d162b41370cc82f697256b691b61f698330cd6b8068288d2073f5e3ea3049aaf2bb906e163f5759697ed22d8001730d3509368a5cb0f2552344d30e590ed3a5281229e5311e62cadb66eb2a4a1bcd97f263e6921415f915b4d30e7229e194f1071d8c7389bd35c30d9c69793e20359126bc23c1099f2f4e6e1c2fca2413dbf00bc4ae4cc048f0399b04426162710740ae45cc58575790907d394a8e8cb3157dfec4458d6097665abfe8006c10578edd3e73b87722f2101f5f628aedef5adcb88626ecea09538d2a5d72a631b0d62dd39c0b6f90a55834fd54a43bbc53d3b1ae60adf69808f991bd070533d91fe962ed327d3e1e581c1669ef1d4f7847c5ec59554363135e140d2dbef43526bb9418de3a3f61bfcacacdd4f6baf4403db60e740559bd6bb297bc548e97c23a951a39c2c7b9e2cfb56134c4316c095c2936b13bcb81d8d88c425f46db404f97d69b0cbea87f0112cfdc946f04ea950de1fdc47f3e76dffc023583cb6378333cdb69e3de02cc63c34730415233507651ad6274edd2ffab9ebdf3816a58ad2d3d6f5455fe044e30e7d497c169eb3b5c2d336edf607a3f6a1c48402f5e29128ca19f5477e6274a3021fa8323c50fb613ac72b754bbbab8be0086a99d38ec023ff3decc823392f10c80c5ca02bd1fe96d8945e9dbc3c72c50f89e092ef1b392fe16762aaf8916e46f4c5794b1bdd59cde3039ad8fa48a116bbae170ff67523c6a7ebabd955235767e22ef303a9833ac138c5c29055e5158b0d4ff14f11a5d78c30b79cd887df03a309967f0a96e03c023cb9eacd82c62471f2167ef8582c7c5023264e020a6f0cbc7ee41b9d23a91f1a8ccd4f40f81a1fc5c0593fe6bf985bd1180b07550f67730109fdf0ae3bd960a07f9923f0486b9e0100aae04976ee504acafbf3f929a1c3028c146a69786168b09e78f0a3b8563c4c430955965c2c16f2f66f3e3f89b1253dac30a7ea72b57d9d9176089eb47abd7c39c48eee1f337fe23a7cebd3884db0cfdf87688fa49ec2729b01652529d9024684625e25209c8e9c295f028736820da37a96fe2ee5eeb59b44de9c0126d53a9aaa30a0dd9407e6774f53ccc9eb43b6706fe26dff97425228c232cd0fb1e842fdfd981fe87e1caaa0d205501a7e37a1b60c6b9d12e7e1e60452d7fbefdfb7a48353c8ecd34b9b3b9ad7a9c81e4d5eec7b0b8729a8bec37040983d459d561bb5ac25f1b1e1815894ec2b131e19aa730b14450e3cee4a0e75f4564d092869e08005c512c621126578cf8eaab9cd423b1dc1b2473a8aa24274f326e6861817e730e0b10c8e0159b80c9b1434b5702fc0787e57c47c678f3a5f5b3e3fee021102d7a1f1ba05b2ba69bca5cb55f1e9cf25a86bb41a0c96253436fad26a6dbd15b76c2b8d7d9919f758bac0a0d6a1315eada229780a0795641aba5ad555ce615041e08371fb0faa67ee52759aa1a2d766c15ba36210625ddde5713c7ebcf84c04a25d507872ed403d5b967a52c5f13be2c7d933976fcb6be39bc082c5268504b72cd198cdd05ac1195ffa0ed51955bc857b0a72292400476f30444fe8676f87729c05e7928856bddfc6fee88820546b141d0db3e223dd2305a755bc14179e184f6ef11258193a399069b5b83d4f86367d2106a7c1b0c929e9aaab274d2bd15c641ae03412d77f3e88c1c872004284288a7f0ef8582b8eb0131d12d1d64b96c2414bfa508aac6e017d566c220852c0b213665c88304707d53f0167ce87d692af76fab6152c5661754ad043ac0ec214f616f4d0d88ce41dcb3167a5dd7a94b4aa70e6b1592bd3f827ef1119327fab6fe86f43f89ed077c028ef0c932bcd9df44685afe84ef00623172e49233ab1a35d39d3eac468f349e34d2f9458ab311db31213f1178f5da6107c6e1c3fac3219cd6accea695ca8f3f367c45168ea8a51c5f10e92678f6c1793c1bc1d15a2f79acb07f8f202bdcccb93ff60da72d00fc1e5dc327b650e981503b0ce3429a6c76240fbff6d0fc176820273601d1954169626d8ea0da7629252f8441743219ea849225c3801bf25e32cb547c1c0caead4eb3dd06e8e7a22f03ca60a9890802335dbd701d8116dfc5137e3d0f4104ebcf6a2dc52a892995d739e50396882b892636df37b1c513dadc52583dff23bf50bcd7dd1d5dbc8ab885274ce1f4254b4c24f96f34e25091e1c1a8605739da56b28a8c8a43c681c92120c75294ad434cafb9420b1f584cb2352039624366035e46be50d001299aae4c7c85930b0c59735fcd852a62c55f35ce1e1292b6a535fc2c3ef078c7621791767f453d4f95e7f18d6f922013c1a6ca89db40ce3030df45e1e7c310f1ac476ebaf670531422d5c2a613ec577bce75ce8be9703c72d7f9d26f642edadc475973c4f37e71aa611143aa4c143cd2bf790ffa2a5bc6830ea547ca5720142a0c9ac5b2d2276053d65c31b09bbf457f1764698804c36aa5ab121fae84bd2c68579802fa8bde2f8083c5aa560b35d7f828d6198d5ad9ae80df0e14d229ef2e59ccb4e6954832ee0020c1fd6bd24337ca3478873ebd7cd194da228448e538ee426b70af9dab4788f864a3437ef35ce43e7fcb90c2dcc0310d4a9796539ce568306237a63c902aa171469fe7478f36639eaf3c7f6ce57a26953bb4968530ac3df317e39fd1bc170acc7804c170bd010e732193bb6f3363f0560f83daa810841b22e841f10e471c8f7a77854d07b99076a7f73e18dac25809bada766361d673bc600e93d44cf159cfa5a63c4d8d1a077de879c29bfa83a48540ed4a4c223d5947bbdfbd3f5ff788ccdb088f966be225ffce4860f16c21307e41cf87914cfa4cc6b36edc55718c645873742e1d157645bc100b98274057989ef1c7b810f1e243d34075563d7c7a7a5b511f05a6b54b2a9bb976eed600272c72e511411e075a199e5f714805c558e7d91ffb06f40f5752ec1c83af9df43d9dcecb9ade325e6b3678c2bfd8b9dfa40d337d4906fd77bf86f90033b68ac1cbae806ef697f67f0a6a5b9799d1aaee1f6611e30524219ac8d8870aa244a8095c4f24f735b45f269924df4e9ae7d29094a57db9de92eee1b86a2f3320d608ec8ce14599805e0e3e34a3440ce032073405b252904986ca0b14a488888cfdb3e1430d67150177cb80efdaec645bcbd3a55d13e147d2ebe39b9ee3208b7d4a7a32a0db15191c7401cda079adff119a5b41687f2aae71db6c3552fa4a0718bb2eccbc8c7c44e161323811642b166de4e45cfc035e840b4fc961415bfc18921d194135392a7114d3ba42e5c5a7c5264e9a2131899b9608fff4f22495e2ae8647f561f013c348b94aad5dd5531c9325b27f79130cd0ffe9c44cbf5578e1e763ee3a01e9a8b0a7b016d5b0623455f6864583231d2a682b49f75f98d2713585675cb22f7ab7c26cf807d7ef6dcaaf6266f6f2c339068a9780abd6d15c849ab6b256496ce9e5b18a175940305df97bb3eed7046f0de666922393e84a3f9265afd64459ba4eef1fe2f3506dd862fc58162d3203fdc587a72b1ead9d75939aa9fecb6e11a18641fea02f13938f477cd9f6edd4e6af295fd1914162d9281bd0480c1db8a59bd6ae0443b60e53148a50937dfd8755c304be4839c3c7a581f9002b8c6fed7361a66e747803a226c78ae27df761fe465928b2d371226a6087c105368179c41cb235252e39cc05032e6cf1b1a95dab8f4316fe92f83dc21194de0ea36471e6d19374db8d1df5c9663e8cfbcc59942fd59400e78ab90c8e532be4dd9b0d8e6713c2441fe69f2c3abf295383bcb9efd70a548993855735c15872490ab8a14143251ad286b321687847e5dd9fae02401fae47a343ebc1645883424454def185f8b16627320c7c8345145403b373a05fb601403dbc61bd1c201d5a8db89e6d6f7b7c38a9147c19ab6370f664eef8a48a5b3633a12ac9fd4095925a83d67c6bb01a2bcdaed4f18d69099a11f72c0b6f51a3b7fc12dc872b2b670b4f180ccc418e81ca7fd3385b7ec5c218df1084b510e75d36b59cc9978f380c54a1f238a7960055a272fbbf5a3824580283a0b9649d1effc20d2442c1b6ae26590682739df9d0cc2d4c7c8cac10ed05ce8e501d7a0db0ab84b734ad97589ee92ad3d9e1080eee5ba162a7619530b1ebc1955193c333e36206f854f4be9e1bd9eb45717bc4305d498e531ce5221c8eff00d66bd2da58c05af03ea7fc47ec008484a142a3e3ea8e925691620c79a1a4d8b3b257ac7408723db13f4c07e168254938f953325cc0de3cb5097f6d8a39f7e53160717c1c75fc27146bfe54940154bbcd26f88c89fd7e69fac1f2af3e83fdb41a465f8b877fb69e0be8efa8fec58e35266d10c71d5f204fc03b375488994e4308afe66ccab54a54706dbf5b72886b76ac05a54826f00c4c23bf40f812945d1e523950fc5a9780ba1e798892c387a2d9cb7ad8660d215d5483440b5e0d4200c49d93b18d95a24c252249836a2c86cf5db44a92c85339e2082294d99b1b4483f566eb1850d6891ede0adc1dda10afd8dd27630d68d5006aa83ac0582d3c0c4f06ca33e7c4f97d37c99186545a359231cdfdd4cdc313d6e9ddbd352d12d78f7c9a4ed5d5b8f8c7291b57076011748401623c838539e0a16c6ce5425a1c5e037e467485c58d02b45037367ef157c665e2d133c4ce7082a5943fcc0fd066e49f81046ed4b32ec084ae30ad7d9b332367e5a560f86bd75846f1fe778f99a4239f7876452ce3830e98c3f19fc4e9fc5486bed60a69b1159cbf3a5e292b35fbfb5f4382f2e17cb2c7e22896b3220f92342f9ffa368529a37f66244114a7048b825e96a4d9dc63bf57e81610113ad91a7d38b0996336ec1847be7237b69cb943ff1de6cf45ddde3aef9e6a7089c3dc61d3e082b41f5579159621f0051ffa7f2855fd951037173998c5d757e29d6de374e7b9b9f6f7f95dcc96665cc061c4cf5d5c684b8a10a11f3434463581b8943cc97211b6e0d96608446aef5b8d3abb4f98cbc008a3e5c159fac315e80ae79d399adaa28f16a08cbdddfeef716c466396128e8d41d15a72c4a3fdb5be31c3660b9bc110688e0563156552004eb6103b7471099bd72524372dca32fa44bd216ff2bb64b3d98ac4f4fe174ad90c28c9a9df535bb52af102526301de0ff203d5908cec9265fc5f0739a14932e1081235fbc9e8c67b7c207a482096192a0118a1aa5ae07cc6c138550014e6210be0f30c8ad19607facb7d2521898d2f0c06536553ee5c365748db4f3bde57a2c91722c610b24cec6aad5b154b1f03e3ac970df0470594ac71122a3a18262f6ba39e5b04431b6bf2ae744734831b92976cc973e3d7ed98408a5eaa53bf943b55a319b76135679deb288a671b350a814b08f009e0e0d035e6b257888b5e62411ba007ebfa7000b3f5797b96543c672a60cada83ff8702ff4823ae9d968cc1181965802f96d69fe1e826eac64818b7d1770e8bc10dba7d24164c9a9694ca6e0050bcf24f5ec09a662bf76f6db2a367781d36bab8c885de7569baf4087605bd8fde18ede291bc66ba73507e50cbe8245eb76bc918b247910bc7fa7b55796dd9b591d698d05a4dbc5c18fa4eb41a6c15dda23ddea36c0264fb9e87ad09b4c1ca03c09f588af44138026cb2a4c321d1d7bf5ec07b0bf3994abc6a836ab35101228f2e6e5172b7acd36ff193caf2707feccbb95a40d6e47945b46617175ad4274dae3c57f683ab50b2f267ae7a282ed45c6be88a8018cad20b6e5c0c5b6e5ef947b14e2031259bed8c02eded37f3263e89ab4247805d144401a43810f020fdadc1a925baa9c5af997431585622cb1db18c5773d88bca31ef4b9aec91f3912b0054ffb56dfaecbd916931cb08e682322f9185803f0ff1edb2d0de01f35b9e2db5a047ee1e1e4e602df0a34829bd01558f438f25254db5f7aede9e8664b6d28e6f485390c330f6800e2138b538e1c1c0ada952629c99fbe79f9e3e4d1e0577ff9b3b25a05655379f64248f97b1dcf976b0dcb8bab2037c13dedbb3888fc40a184064935678998b42a7dc0e0fd69c738074c1d188a8c857ce5be30944dd1b650b76dca6c3ef3f713d7bdcee567bbae8c0e18ca3e844a503ad14f5f7030f945f809785e64c47a4ff284c26183bca055d3611f9aedec4efbe6e4ddcf17b05812ccf902ebf52316ff5e947b44923546f289ad548d3f61aa97c672c93e872c629e1e24abfd5d8de2e5d0d1dfac12ac7bd9b00a619f6841b6ec8f96a3b55b3e152cccf15d25cb01b9ad4d4d32c72cf31c8c1616c15c1755c916fe41ab07c766c9efa82ceb946ce957c5157f78de56be68b8b3a053bac375cb69f3d8d0031405d5f272c91cf804e955021b0eea1ddfb00f3deb3c5ad2779520dfad690c6a39e631a491d22eb52b4623268ddf217dc60d8a0d5041d44cbd6b851a38ecd46a5aea41d2ca069512f8e93a6e1d2c4e86a09698efde827379d7975fbc6fad444d66d89283c6a667675626a6ac65ef252a1213e139d459504125ef743dc6bc6c63b0ae933a4d1ebed7ce8c61a75ba8fffa16a3958842dfcd53207b88e7abe9fa048f90ca23fc02bb8674e9e0c63a9c3a03e571a19a740084edf169f580cac78a3e9adc7ac3816c38df43f41ee1690c700b5a00527288b0b52b8730768975694b6cd8e6193ec5fd29138b0392a63112667751f6abfb3d6bfa68d471ed22270cd8c18b4d7677852962c64367079af92e563ad542181f934cd0efb957ace442e0363eb959cb57c6a2d06b4ff5101136eac86118169fbb23d9e0ca818d7b0eb48b3cc75c05f5b78352284e5a351c35cffefc4b8fb6f612efb54b95105271f128701f999daf905ee8263c12dcb4194a0a0c05fc29dd104e8e6b8ac7ca7c181e7d7176647158545835c9eb5e48585d9cbc39fca8a0d296824573eb5872bf514ac37595025cc3e32bc48cb9da240d467b6dff2f42854b5c47f9d2a335b6f1919f60a4806e7f441ad47dad9b255a81c8beb8383cdbf3419fed3f9e26f49c4eb926f5fd8a6d492c27124c38e30f902a319ecb56d9c05d26e69ebc89a3fcac5e3f440b8d5c3b661556faaaff32b913c421ad3ea9fa4b571b79695d670889fe19f8bc43f05846e009af060f0cad36c2996dcbfc97073d334b1648f755ce406c128ed2c0778c7288a1f0459db766630bed2e66edf96e3f77657eed35ab82521fb76ba5b3a3b61f24b05677e5b59e65ce2b71aac28a111292520fbcd11c25abf7e192bcfb8bf3299e15ff1527d5920a2fcf822e95e26edc3d2c6b367792501743bc01a54f059ec3ece455f6c0c3d408eabe8f367be49bdeed800c9f9366ed7dc36c58dadf52e527427b967db6b1314d74cc768e87f0d2af3d2a221a0caa9dc012119290d14c0ed8167fb6d7041269e7297169a6c91ddc896692fb50f7160806a6286d996486a9956ed663db6e8aa95a0b4215d564210f10b24fa9c4bb5a60b2cfd93e9cf508fba1ecf83d363f742f2b14e814ec3d7899727cc9502ca0c03d89db3448226e7d66842534d3e95e4b53d2bc718f492aa6262a33a555a2663ff1618b2fd9bbadbb906dd4f9bc7e688d51c4a19f762ec4246089e45cfcbdc20c6da617dc69df76892f16c73630b2c298f6d4e7f7874baefa2469c313f79a350b94f6ee0612f96639e60d03ad142569ea24e8d9971ba9f95639245392bc30a859e67d397c9c0298244e1229af6e0aa8303e5ac6ad9ddf65c23b5ef7ff00141665ec3c003a85383e6a66d3a03da58bbecafa8e6f0bbc571fb1c1a04fe51981dc8ed6638e0487f88a23faa214bc65ee12d9a81526c2d807d22614f20959bfab83496cb53adbd54f7720da6ff41195213887e2ea506c66c29c945114c08953af6bdbe4fa9cb3391382da2c2be47c266f7580c1a50c8ba7654770f82bceda91429767b5e76edd1a397e5ca0a1b45570de80e35c8d8c46eeaaa58832045b2a5c2e14c07041f9797ea39f4548283e71942604331a37a732022e73a0a5dbedd043220778de998f392d95276ac0ec3d28b6e3441a58b0c19fcd00d1fe290d6b55ea435751f6d5131efeae8d347a4e00d131f09df80ef8362bfa7c27f2fbaf31c293f7868bd52189f26e7b3aa14c0873c6b0ddac4dbb98aba2f87d31cdb2de94504437461a37c2ed0e7646c3a61394e59f2932d52ac27785e66fd954e3b89b42854020f74a9f54dad74ee3c9824860cc060eabda713c1abd24cf17aa2e04f345e702fb2a81f5d35e208b2910ec6cad1e9b12caac5cd1c033acfbad039ba73ddaf947bac05e04d0e60dec62ce74d98d4b745b001b3708b155384bcf9348e0f93ea91d15409915b8f0b5884ead1eddec69ed0e037d143285ca0a97ac71740efd798cfa1537735d0b4f760098c1d32470640f4e746869979479425b669b445c1ecbcc9e128d522701cfc1eff8fa5c29a79b0445b2dae28c57e1dea6ce1ccfe34f645015e3e80618f16a5ded179efff8033ef9dd8b46ed6b034cedd8a71c56e0ebb0ee0ab2effdfd6b29457af0c6542b7cfc64cec93c2b3d656ff40ff1f43139c2f46c9fc6f28afdd6e44577bc75d7c9aa84da0f1c84fc5dd7ceea3e7b27ea94caf2aa977c65ed04a857bafa033307c4028dfa707bcc57fcb954386f5df5f22c38e75eae234c715ef90c6e154c51c6a3786568b1ab57c90f1a5b4a87f64e6b2dbc7f4f8874ee36898c345beb53bc234e4dd4fdbbed8426a5010e045b2caf574ff94a3586efc7569ac9e0dde3012f33e69e1e905cd428a2d9879155a20009658c3beb39015f0722454a0e9a40ec6b4bcf3e65ff0cdb9c1cbbafc146a183aa4044c9ac69e5d0a01b24190dc488af61cc67267b2e4486135c2e59b9e93c01b283c0b43eed37136e917f18fe694fca23e6db3bbb5c0389e83056f66e8b0ae736ea54b576c2757f903160dc3a4cb817a8e25355ab71e25e7c41006e42035c0307a9cc851ad1b0972d10aa6a553569d52a22451bfa6fd20159f7807274d791460b2b11e2cee4bb54e49cea40bad465d3fdfd3dc0371189d4ff6a37f5a22e536c66b7b9c55b03adf5315fdeec253325029d938593593cbe89492a2f73f7f2cbb73206ec3570b76288e81ea0b7c5e5eaab11059b24cf48ea60a6eef9fc6547cf2fdab20268ba975aafe8af9a6a027df94cdbc1b33a1d3200f0603cd69dea2419aa2bf5c4052ebf85a12424f380b25468b2dfa9ee3976cb40c5b2be451761428aed4efaa8f608659562083109e04350d746491279e8e63f5d46f8908c33628ad9ef1b79b6cd1bf190079b24fb126a3ae3cbe4073205885f00c5a3a123dd8a5bb378b00763d9f1a081c109c17942c265940590c4e5a3a75693659b1b8902d93a806dfc2770a590acae4feda1d70cbd59e95482833a1bbba22cae67ecf1b9379959fc897f951b74f093463b54b8419aa92d7c29080a511a28a78535e67071692a12042e0f2c616d8e63950293c8b1334d820bd6f884552a629f5c13ff221cf5b1c7c7e6d43ddddc5abe9bc32958b279b46e14acee47e0907df58c1eca2f8994f22f253ff07fec7b8f02e94878cd1677eac8206de148bfff334679e579b25d629077de15e2b8bb964967d7a6e080a69b3a18093fabe1f95d602e74150657e103b8010d68e5045a4a90be707cbf5d4d1631728110ffeeb1b7ff94cc9a6a259a84e9f77a75dc0eda66d72935f8db6d8a02b99e0379c96845bb5dafed808ba340e4f0d0fc98d2f46ec7ba8f02ce56a422051e970e72f6e84009bb1f9b2c888fc5d546639a1703df9112c62b3a210eb02d20ec4b6f4e397957abbdbd4a1a171b2b90f442703a49cf3a7fc11f6014ba5685e710d426d5507bc1ec7b6a1f96045bcc2ecc3f1d92411ea31502cf45a2f45829d073348774211f0bf36b3a8caa2f3ea32772098e2cf031113203ca8a50cd645ce4c1664565bde27cd582136b6c81cc6edf4b5e5995303e3ec22b44dffd888e9504f0e8e27d8f88da6b5e6d551c915a2d4ab976fa64b691d910a6defc4c5a054115baa21ba623f5ad1f23d4d92c7","isRememberEnabled":true,"rememberDurationInDays":1,"staticryptSaltUniqueVariableName":"31c292b3d78180c3e26926df4589dab1"};
+
+        const templateConfig = {
+            rememberExpirationKey: "staticrypt_expiration",
+            rememberPassphraseKey: "staticrypt_passphrase",
+            replaceHtmlCallback: null,
+            clearLocalStorageCallback: null,
+        };
+
+        const staticrypt = staticryptInitiator.init(staticryptConfig, templateConfig);
+
+        window.onload = async function () {
+            // first try localStorage (remember me)
+            const { isSuccessful } = await staticrypt.handleDecryptOnLoad();
+
+            if (isSuccessful) return;
+
+            // then try sessionStorage (same session, no remember me needed)
+            const sessionPass = sessionStorage.getItem("staticrypt_session_password");
+            if (sessionPass) {
+                const result = await staticrypt.handleDecryptionOfPage(sessionPass, false);
+                if (result.isSuccessful) return;
+            }
+
+            // show password prompt
+            document.getElementById("staticrypt_loading").classList.add("hidden");
+            document.getElementById("staticrypt_content").classList.remove("hidden");
+            document.getElementById("staticrypt-password").focus();
+        };
+
+        document.getElementById("staticrypt-form").addEventListener("submit", async function (e) {
+            e.preventDefault();
+
+            const password = document.getElementById("staticrypt-password").value;
+
+            const { isSuccessful } = await staticrypt.handleDecryptionOfPage(password, true);
+
+            if (isSuccessful) {
+                // save password in sessionStorage so other pages auto-decrypt
+                sessionStorage.setItem("staticrypt_session_password", password);
+            } else {
+                const errorEl = document.getElementById("errorMsg");
+                errorEl.classList.add("show");
+                document.getElementById("staticrypt-password").value = "";
+                setTimeout(() => errorEl.classList.remove("show"), 2000);
+            }
+        });
+    </script>
 </body>
 </html>
